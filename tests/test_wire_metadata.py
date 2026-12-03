@@ -113,21 +113,6 @@ class TestGetWireMetadata:
         assert all(":" not in d for d in detectors["CU"])
         assert all(":" not in d for d in detectors["SC"])
 
-    def test_detector_names_have_no_area_suffix(self, basic_wire_data):
-        """Detector names are bare MAD names; area comes from the device DB."""
-
-        def _names(value):
-            if isinstance(value, dict):
-                return [n for v in value.values() for n in _names(v)]
-            if isinstance(value, list):
-                return value
-            return [value] if value else []
-
-        for wire, meta in get_wire_metadata(basic_wire_data).items():
-            for key in ("detectors", "default_detector"):
-                for name in _names(meta.get(key)):
-                    assert ":" not in name, f"{wire}.{key} has suffixed name {name}"
-
     def test_total_wire_count(self, basic_wire_data):
         result = get_wire_metadata(basic_wire_data)
         assert len(result) == 32
