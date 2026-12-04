@@ -1,36 +1,42 @@
 import csv
-import yaml
 import os
-from typing import Any, Union, List, Dict, Optional
+from typing import Any, Optional
+
 import numpy as np
+import yaml
+from pykern.pkdebug import pkdlog
+
 import slac_db.config
-from slac_db.metadata import (
-    get_magnet_metadata,
-    get_screen_metadata,
-    get_wire_metadata,
-    get_lblm_metadata,
-    get_bpm_metadata,
-    get_tcav_metadata,
-    get_pmt_metadata,
-    get_toroid_metadata,
-)
+import slac_db.directory_service
 from slac_db.controls_information import (
-    get_magnet_controls_information,
-    get_screen_controls_information,
-    get_wire_controls_information,
-    get_lblm_controls_information,
     get_bpm_controls_information,
-    get_tcav_controls_information,
+    get_lblm_controls_information,
+    get_magnet_controls_information,
     get_pmt_controls_information,
+    get_screen_controls_information,
+    get_tcav_controls_information,
     get_toroid_controls_information,
+    get_wire_controls_information,
+)
+from slac_db.metadata import (
+    get_bpm_metadata,
+    get_lblm_metadata,
+    get_magnet_metadata,
+    get_pmt_metadata,
+    get_screen_metadata,
+    get_tcav_metadata,
+    get_toroid_metadata,
+    get_wire_metadata,
 )
 
 
 class YAMLGenerator:
     def __init__(
         self,
-        csv_location=slac_db.config.package_data() / "lcls_elements.csv",
-        filter_location=slac_db.config.package_data() / "filter.yaml",
+        csv_location=slac_db.config.package_data().joinpath("lcls_elements.csv"),
+        filter_location=slac_db.config.package_data().joinpath("filter.yaml"),
+        use_meme=True,
+        suppress_warnings=False,
     ):
         self.csv_location = csv_location
         self.filter_location = filter_location
@@ -45,15 +51,28 @@ class YAMLGenerator:
             "SumL (m)",
         ]
         self.elements = self._filter_elements_by_fields(self._required_fields)
+        self.use_meme = use_meme
+        self.suppress_warnings = suppress_warnings
         self._areas = self.extract_areas()
         self._beam_paths = self.extract_beampaths()
 
-    def _filter_elements_by_fields(self, required_fields: List[str]) -> Dict[str, Any]:
+    def _filter_elements_by_fields(self, required_fields: list[str]) -> dict[str, Any]:
         csv_reader = None
         with (
             open(self.csv_location, "r") as file_csv,
             open(self.filter_location, "r") as file_filter,
         ):
+            # The production lcls_elements.csv has a group header row before the
+            # real column-name row; test CSVs do not.  Peek at the first row and
+            # skip it only when it does not contain the expected column names.
+            first_line = next(file_csv)
+            peek_fields = next(csv.reader([first_line]))
+            if "Area" not in peek_fields:
+                # first row is a group header — let DictReader read the next row
+                pass
+            else:
+                # first row IS the real header — seek back so DictReader sees it
+                file_csv.seek(0)
             # convert csv file into dictionary for filtering
             csv_reader = csv.DictReader(f=file_csv)
             filter_dict = yaml.safe_load(file_filter)
@@ -103,7 +122,7 @@ class YAMLGenerator:
         [
             beampaths.append(beampath)
             for element in self.elements
-            for beampath in element["Beampath"].split(",")
+            for beampath in element["Beampath"].replace(" ", "").split(",")
             if beampath not in beampaths and beampath != ""
         ]
         return beampaths
@@ -115,9 +134,9 @@ class YAMLGenerator:
     def _construct_information_from_element(
         self,
         element,
-        pv_information: Optional[Dict[str, str]] = {},
-        additional_metadata_fields: Dict[str, Any] = {},
-        additional_control_fields: Dict[str, Any] = {},
+        pv_information: dict[str, str] | None = {},
+        additional_metadata_fields: dict[str, Any] = {},
+        additional_control_fields: dict[str, Any] = {},
     ):
         """
         Generates a dictionary with only the relevant information we want
@@ -131,7 +150,9 @@ class YAMLGenerator:
             },
             "metadata": {
                 "beam_path": [
-                    item.strip() for item in element["Beampath"].split(",") if item
+                    item.strip()
+                    for item in element["Beampath"].split(",")
+                    if item.strip()
                 ],
                 "area": element["Area"],
                 "type": element["Keyword"],
@@ -155,21 +176,32 @@ class YAMLGenerator:
         return device_information
 
     def _construct_pv_list_from_control_system_name(
-        self, name, search_with_handles: Optional[Dict[str, str]]
-    ) -> Dict[str, str]:
-        from meme import names
+        self, name, search_with_handles: dict[str, str] | None
+    ) -> dict[str, str]:
+        if self.use_meme:
+            from meme import names
+
+            query_pv = names.list_pvs
+        else:
+            query_pv = slac_db.directory_service.verify_address
 
         if name == "":
             raise RuntimeError("No control system name provided for meme search.")
         # Use the control system name to get all PVs associated with device
         pv_dict = {}
         for search_term, handle in search_with_handles.items():
-            field = str()
+            field = ""
             if "." in search_term:
                 search_term, field = search_term.split(".")
             # End of the PV name is implied in search_term
             try:
-                pv_list = names.list_pvs(name + ":" + search_term, sort_by="z")
+                pv_list = query_pv(name + ":" + search_term)
+                # Temporary for some reversed cs names in F2 lines.
+                if not pv_list and len(name) > 2:
+                    pv_parts = name.split(':')
+                    pv_parts[1], pv_parts[0] = (pv_parts[0],pv_parts[1])
+                    name = ":".join(pv_parts)
+                    pv_list = query_pv(name + ":" + search_term)
                 # We expect to have ZERO or ONE result returned from meme
                 if pv_list != list():
                     if len(pv_list) == 1:
@@ -189,17 +221,17 @@ class YAMLGenerator:
                             f"Did not return unique PV search result from MEME, please check MEME {name}:{search_term}"
                         )
             except TimeoutError as toe:
-                print(
+                pkdlog(
                     f"Unable connect to MEME.name service when searching for {name + ':' + search_term}."
                 )
-                print(toe)
+                pkdlog(toe)
         return pv_dict
 
     def extract_devices(
         self,
-        area: Union[str, List[str]],
-        required_types=Optional[List[str]],
-        pv_search_terms=Optional[List[str]],
+        area: str | list[str],
+        required_types=Optional[list[str]],
+        pv_search_terms=Optional[list[str]],
         **kwargs_additional_constraints,
     ):
         if not isinstance(area, list):
@@ -228,7 +260,8 @@ class YAMLGenerator:
             ]
         # Must have passed an area that does not exist or we don't have that device in this area!
         if len(device_elements) < 1:
-            print(f"No devices of types {required_types} found in area {area}")
+            if not self.suppress_warnings:
+                pkdlog(f"No devices of types {required_types} found in area {area}")
             return
         # Fill in the dict that will become the yaml file
         for device in device_elements:
@@ -242,7 +275,7 @@ class YAMLGenerator:
                         search_with_handles=pv_search_terms,
                     )
                 except RuntimeError as rte:
-                    print(rte)
+                    pkdlog(rte)
                 # add device and information to the yaml-contents
                 yaml_devices.update(
                     {
@@ -256,37 +289,39 @@ class YAMLGenerator:
 
     def add_to_device_metadata(
         self,
-        device_data: Dict[str, Any],
-        additional_metadata: Dict[str, Any] = {},
-    ) -> Dict[str, Any]:
-        for device in device_data.keys():
+        device_data: dict[str, Any],
+        additional_metadata: dict[str, Any] = {},
+    ) -> dict[str, Any]:
+        for device in device_data:
             try:
                 device_data[device]["metadata"].update(additional_metadata[device])
             except KeyError:
-                print("No additional metadata found for ", device)
+                if not self.suppress_warnings:
+                    pkdlog("No additional metadata found for ", device)
 
         return device_data
 
     def add_to_device_controls_information(
         self,
-        device_data: Dict[str, Any],
-        additional_controls_information: Dict[str, Any] = {},
-    ) -> Dict[str, Any]:
-        for device in device_data.keys():
+        device_data: dict[str, Any],
+        additional_controls_information: dict[str, Any] = {},
+    ) -> dict[str, Any]:
+        for device in device_data:
             try:
                 device_data[device]["controls_information"].update(
                     additional_controls_information[device]
                 )
             except KeyError:
-                print("No additional controls information found for ", device)
+                if not self.suppress_warnings:
+                    pkdlog("No additional controls information found for ", device)
         return device_data
 
     def add_extra_data_to_device(
         self,
-        device_data: Dict[str, Any],
-        additional_controls_information: Dict[str, Any] = {},
-        additional_metadata: Dict[str, Any] = {},
-    ) -> Dict[str, Any]:
+        device_data: dict[str, Any],
+        additional_controls_information: dict[str, Any] = {},
+        additional_metadata: dict[str, Any] = {},
+    ) -> dict[str, Any]:
         complete_device_data = {}
         complete_device_data.update(
             self.add_to_device_metadata(
@@ -302,7 +337,7 @@ class YAMLGenerator:
         )
         return complete_device_data
 
-    def extract_magnets(self, area: Union[str, List[str]] = "GUNB") -> dict:
+    def extract_magnets(self, area: str | list[str] = "GUNB") -> dict:
         required_magnet_types = ["SOLE", "QUAD", "XCOR", "YCOR", "BEND"]
         # PV suffix as the key, the name we want to store it as in yaml file as the value
         # None implies that we are happen using the PV suffix (lowercase) as the name in yaml
@@ -341,19 +376,23 @@ class YAMLGenerator:
         else:
             return {}
 
-    def extract_screens(self, area: Union[str, List[str]] = ["HTR"]):
+    def extract_screens(self, area: str | list[str] = ["HTR"]):
         required_screen_types = ["PROF"]
         # PV suffix as the key, the name we want to store it as in yaml file as the value
         # None implies that we are happen using the PV suffix (lowercase) as the name in yaml
+        # Later entries take priority in the case of multiple handles.
         possible_screen_pvs = {
+            # Basic cameras
             "IMAGE": "image",
-            "Image:ArrayData": "image",
-            "RESOLUTION": None,
-            "Image:ArraySize0_RBV": "n_row",
-            "Image:ArraySize1_RBV": "n_col",
             "N_OF_COL": "n_col",
             "N_OF_ROW": "n_row",
+            # AD Cameras
+            "Image:ArrayData": "image",
+            "Image:ArraySize0_RBV": "n_row",
+            "Image:ArraySize1_RBV": "n_col",
+            # Unique PVs
             "N_OF_BITS": "n_bits",
+            "RESOLUTION": None,
             "SYS_TYPE": "sys_type",
             "FRAME_RATE": "ref_rate_vme",
             "ArrayRate_RBV": "ref_rate",
@@ -387,7 +426,7 @@ class YAMLGenerator:
         else:
             return {}
 
-    def extract_wires(self, area: Union[str, List[str]] = ["HTR"]):
+    def extract_wires(self, area: str | list[str] = ["HTR"]):
         required_wire_types = ["WIRE"]
         # PV suffix as the key, the name we want to store it as in yaml file as the value
         # None implies that we are happen using the PV suffix (lowercase) as the name in yaml
@@ -417,6 +456,9 @@ class YAMLGenerator:
             "USEXWIRE": "use_x_wire",
             "USEYWIRE": "use_y_wire",
             "UWIRESIZE": "u_size",
+            "WIREUSPEED_CALC": "u_speed_calc",
+            "WIREXSPEED_CALC": "x_speed_calc",
+            "WIREYSPEED_CALC": "y_speed_calc",
             "UWIREINNER": "u_wire_inner",
             "UWIREOUTER": "u_wire_outer",
             "XWIRESIZE": "x_size",
@@ -445,7 +487,7 @@ class YAMLGenerator:
         else:
             return {}
 
-    def extract_lblms(self, area: Union[str, List[str]] = ["HTR"]):
+    def extract_lblms(self, area: str | list[str] = ["HTR"]):
         required_lblm_types = ["LBLM"]
         # PV suffix as the key, the name we want to store it as in yaml file as the value
         # None implies that we are happen using the PV suffix (lowercase) as the name in yaml
@@ -474,7 +516,7 @@ class YAMLGenerator:
         else:
             return {}
 
-    def extract_bpms(self, area: Union[str, List[str]] = ["HTR"]):
+    def extract_bpms(self, area: str | list[str] = ["HTR"]):
         required_bpm_types = ["BPM"]
         # PV suffix as the key, the name we want to store it as in yaml file as the value
         # None implies that we are happen using the PV suffix (lowercase) as the name in yaml
@@ -502,8 +544,8 @@ class YAMLGenerator:
         else:
             return {}
 
-    def extract_tcavs(self, area: Union[str, List[str]] = ["DIAG0"]) -> dict:
-        required_tcav_types = ["LCAV"]
+    def extract_tcavs(self, area: str | list[str] = ["DIAG0"]) -> dict:
+        required_tcav_types = ["LCAV", "TCAV"]
         additional_filter_constraints = {"Engineering Name": "TRANS_DEFL"}
         # add pvs we care about
         possible_tcav_pvs = {
@@ -525,12 +567,13 @@ class YAMLGenerator:
             pv_search_terms=possible_tcav_pvs,
             **additional_filter_constraints,
         )
+        print(basic_tcav_data)
         if basic_tcav_data:
             tcav_names = [key for key in basic_tcav_data.keys()]
             additional_metadata_data = get_tcav_metadata(
                 tcav_names, self.extract_metadata_by_device_names
             )
-            additional_controls_data = get_tcav_controls_information()
+            additional_controls_data = get_tcav_controls_information(tcav_names)
             complete_tcav_data = self.add_extra_data_to_device(
                 device_data=basic_tcav_data,
                 additional_controls_information=additional_controls_data,
@@ -540,7 +583,7 @@ class YAMLGenerator:
         else:
             return {}
 
-    def extract_pmts(self, area: Union[str, List[str]] = ["HTR"]):
+    def extract_pmts(self, area: str | list[str] = ["HTR"]):
         required_pmt_types = [
             "INST",
             "PMT",
@@ -576,7 +619,7 @@ class YAMLGenerator:
             )
         return complete_pmt_data
 
-    def extract_toroids(self, area: Union[str, List[str]] = ["DL10"]):
+    def extract_toroids(self, area: str | list[str] = ["DL10"]):
         required_toroid_types = ["IMON"]
         possible_toroid_pvs = {
             "TMIT": "tmit",
@@ -599,7 +642,7 @@ class YAMLGenerator:
             return {}
 
     def extract_metadata_by_device_names(
-        self, device_names=Optional[List[str]], required_fields=Optional[List[str]]
+        self, device_names=Optional[list[str]], required_fields=Optional[list[str]]
     ):
         # TODO: try not to call filter elements so many times as it parses csv
         if required_fields:

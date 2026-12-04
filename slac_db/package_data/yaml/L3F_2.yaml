@@ -7,39 +7,52 @@ bpms:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 878.994
       type: BPM
   BPM19601:
     controls_information:
-      PVs: {}
+      PVs:
+        tmit: BPMS:LI19:601:TMIT
+        x: BPMS:LI19:601:X
+        y: BPMS:LI19:601:Y
       control_name: LI19:BPMS:601
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 891.338
       type: BPM
   BPM19701:
     controls_information:
-      PVs: {}
+      PVs:
+        tmit: BPMS:LI19:701:TMIT
+        x: BPMS:LI19:701:X
+        y: BPMS:LI19:701:Y
       control_name: LI19:BPMS:701
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 903.682
       type: BPM
   BPM19801:
     controls_information:
-      PVs: {}
+      PVs:
+        tmit: BPMS:LI19:801:TMIT
+        x: BPMS:LI19:801:X
+        y: BPMS:LI19:801:Y
       control_name: LI19:BPMS:801
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 916.027
       type: BPM
@@ -51,205 +64,300 @@ bpms:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 922.411
       type: BPM
   BPM19871:
     controls_information:
-      PVs: {}
-      control_name: LI19:BPMS:871
+      PVs:
+        tmit: BPMS:LI19:901:TMIT
+        x: BPMS:LI19:901:X
+        y: BPMS:LI19:901:Y
+      control_name: LI19:BPMS:901
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 924.604
       type: BPM
 magnets:
   Q19501:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: QUAD:LI19:501:BACT
+        bcon: QUAD:LI19:501:BCON
+        bdes: QUAD:LI19:501:BDES
+        bmax: QUAD:LI19:501:BMAX
       control_name: LI19:QUAD:501
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.107
       sum_l_meters: 878.994
       type: QUAD
   Q19601:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: QUAD:LI19:601:BACT
+        bcon: QUAD:LI19:601:BCON
+        bdes: QUAD:LI19:601:BDES
+        bmax: QUAD:LI19:601:BMAX
       control_name: LI19:QUAD:601
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.107
       sum_l_meters: 891.338
       type: QUAD
   Q19701:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: QUAD:LI19:701:BACT
+        bcon: QUAD:LI19:701:BCON
+        bdes: QUAD:LI19:701:BDES
+        bmax: QUAD:LI19:701:BMAX
       control_name: LI19:QUAD:701
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.107
       sum_l_meters: 903.682
       type: QUAD
   Q19801:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: QUAD:LI19:801:BACT
+        bcon: QUAD:LI19:801:BCON
+        bdes: QUAD:LI19:801:BDES
+        bmax: QUAD:LI19:801:BMAX
       control_name: LI19:QUAD:801
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.107
       sum_l_meters: 916.027
       type: QUAD
   Q19851:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: QUAD:LI19:851:BACT
+        bcon: QUAD:LI19:851:BCON
+        bctrl: QUAD:LI19:851:BCTRL
+        bdes: QUAD:LI19:851:BDES
+        bmax: QUAD:LI19:851:BMAX
+        bmin: QUAD:LI19:851:BMIN
+        ctrl: QUAD:LI19:851:CTRL
       control_name: QUAD:LI19:851
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.107
       sum_l_meters: 922.411
       type: QUAD
   Q19871:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: QUAD:LI19:871:BACT
+        bcon: QUAD:LI19:871:BCON
+        bctrl: QUAD:LI19:871:BCTRL
+        bdes: QUAD:LI19:871:BDES
+        bmax: QUAD:LI19:871:BMAX
+        bmin: QUAD:LI19:871:BMIN
+        ctrl: QUAD:LI19:871:CTRL
       control_name: QUAD:LI19:871
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.107
       sum_l_meters: 924.604
       type: QUAD
   XC19502:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: XCOR:LI19:502:BACT
+        bcon: XCOR:LI19:502:BCON
+        bdes: XCOR:LI19:502:BDES
+        bmax: XCOR:LI19:502:BMAX
       control_name: LI19:XCOR:502
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 879.406
       type: XCOR
   XC19602:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: XCOR:LI19:602:BACT
+        bcon: XCOR:LI19:602:BCON
+        bdes: XCOR:LI19:602:BDES
+        bmax: XCOR:LI19:602:BMAX
       control_name: LI19:XCOR:602
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 891.746
       type: XCOR
   XC19700:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: XCOR:LI19:700:BACT
+        bcon: XCOR:LI19:700:BCON
+        bdes: XCOR:LI19:700:BDES
+        bmax: XCOR:LI19:700:BMAX
       control_name: LI19:XCOR:700
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 902.856
       type: XCOR
   XC19802:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: XCOR:LI19:802:BACT
+        bcon: XCOR:LI19:802:BCON
+        bdes: XCOR:LI19:802:BDES
+        bmax: XCOR:LI19:802:BMAX
       control_name: LI19:XCOR:802
     metadata:
       area: L3F_2
-      beam_path: []
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
       l_eff: 0.0
-      sum_l_meters: null
+      sum_l_meters: 916.497
       type: XCOR
   XC19900:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: XCOR:LI19:900:BACT
+        bcon: XCOR:LI19:900:BCON
+        bdes: XCOR:LI19:900:BDES
+        bmax: XCOR:LI19:900:BMAX
       control_name: LI19:XCOR:900
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 923.192
       type: XCOR
   YC19503:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: YCOR:LI19:503:BACT
+        bcon: YCOR:LI19:503:BCON
+        bdes: YCOR:LI19:503:BDES
+        bmax: YCOR:LI19:503:BMAX
       control_name: LI19:YCOR:503
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 879.81
       type: YCOR
   YC19603:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: YCOR:LI19:603:BACT
+        bcon: YCOR:LI19:603:BCON
+        bdes: YCOR:LI19:603:BDES
+        bmax: YCOR:LI19:603:BMAX
       control_name: LI19:YCOR:603
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 892.132
       type: YCOR
   YC19700:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: YCOR:LI19:700:BACT
+        bcon: YCOR:LI19:700:BCON
+        bdes: YCOR:LI19:700:BDES
+        bmax: YCOR:LI19:700:BMAX
       control_name: LI19:YCOR:700
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 901.393
       type: YCOR
   YC19803:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: YCOR:LI19:803:BACT
+        bcon: YCOR:LI19:803:BCON
+        bdes: YCOR:LI19:803:BDES
+        bmax: YCOR:LI19:803:BMAX
       control_name: LI19:YCOR:803
     metadata:
       area: L3F_2
-      beam_path: []
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
       l_eff: 0.0
-      sum_l_meters: null
+      sum_l_meters: 916.795
       type: YCOR
   YC19900:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: YCOR:LI19:900:BACT
+        bcon: YCOR:LI19:900:BCON
+        bdes: YCOR:LI19:900:BDES
+        bmax: YCOR:LI19:900:BMAX
       control_name: LI19:YCOR:900
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 923.535
@@ -257,12 +365,14 @@ magnets:
 toroids:
   IM1988:
     controls_information:
-      PVs: {}
+      PVs:
+        tmit: TORO:LI20:1988:TMIT
       control_name: LI20:TORO:1988
     metadata:
       area: L3F_2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 929.229
       type: IMON

@@ -1,14 +1,63 @@
 bpms:
   M0EX:
     controls_information:
-      PVs: {}
+      PVs:
+        tmit: BPMS:LI20:3218:TMIT
+        x: BPMS:LI20:3218:X
+        y: BPMS:LI20:3218:Y
       control_name: BPMS:LI20:3218
     metadata:
       area: SPECT2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 998.672
+      type: BPM
+  M1EX:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:3265:TMIT
+        x: BPMS:LI20:3265:X
+        y: BPMS:LI20:3265:Y
+      control_name: BPMS:LI20:3265
+    metadata:
+      area: SPECT2
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 1000.896
+      type: BPM
+  M2EX:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:3315:TMIT
+        x: BPMS:LI20:3315:X
+        y: BPMS:LI20:3315:Y
+      control_name: BPMS:LI20:3315
+    metadata:
+      area: SPECT2
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 1003.12
+      type: BPM
+  M3EX:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:3340:TMIT
+        x: BPMS:LI20:3340:X
+        y: BPMS:LI20:3340:Y
+      control_name: BPMS:LI20:3340
+    metadata:
+      area: SPECT2
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 1007.689
       type: BPM
 magnets:
   B5D36:
@@ -19,42 +68,58 @@ magnets:
       area: SPECT2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.978
       sum_l_meters: 1006.843
       type: BEND
   Q0D:
     controls_information:
-      PVs: {}
-      control_name: LI20:LGPS:3204
+      PVs:
+        bact: LGPS:LI20:3141:BACT
+        bcon: LGPS:LI20:3141:BCON
+        bdes: LGPS:LI20:3141:BDES
+        bmax: LGPS:LI20:3141:BMAX
+      control_name: LI20:LGPS:3141
     metadata:
       area: SPECT2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 1.0
       sum_l_meters: 997.885
       type: QUAD
   Q1D:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: LGPS:LI20:3261:BACT
+        bcon: LGPS:LI20:3261:BCON
+        bdes: LGPS:LI20:3261:BDES
+        bmax: LGPS:LI20:3261:BMAX
       control_name: LI20:LGPS:3261
     metadata:
       area: SPECT2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 1.0
       sum_l_meters: 1000.109
       type: QUAD
   Q2D:
     controls_information:
-      PVs: {}
-      control_name: LI20:LGPS:3311
+      PVs:
+        bact: LGPS:LI20:3091:BACT
+        bcon: LGPS:LI20:3091:BCON
+        bdes: LGPS:LI20:3091:BDES
+        bmax: LGPS:LI20:3091:BMAX
+      control_name: LI20:LGPS:3091
     metadata:
       area: SPECT2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 1.0
       sum_l_meters: 1002.334
@@ -64,67 +129,57 @@ screens:
     controls_information:
       PVs: {}
       control_name: LI20:PROF:3501
-      pv_cache: {}
     metadata:
       area: SPECT2
       beam_path: []
-      hardware: {}
       sum_l_meters: null
       type: PROF
   BETA2:
     controls_information:
       PVs: {}
       control_name: LI20:PROF:3488
-      pv_cache: {}
     metadata:
       area: SPECT2
       beam_path: []
-      hardware: {}
       sum_l_meters: null
       type: PROF
   BETAL:
     controls_information:
       PVs: {}
       control_name: LI20:PROF:3303
-      pv_cache: {}
     metadata:
       area: SPECT2
       beam_path: []
-      hardware: {}
       sum_l_meters: null
       type: PROF
   CFAR:
     controls_information:
       PVs: {}
       control_name: CMOS:LI20:3492
-      pv_cache: {}
     metadata:
       area: SPECT2
       beam_path: []
-      hardware: {}
       sum_l_meters: null
       type: PROF
   ELANEX:
     controls_information:
-      PVs: {}
+      PVs:
+        sys_type: PROF:LI20:3500:SYS_TYPE
       control_name: LI20:PROF:3500
-      pv_cache: {}
     metadata:
       area: SPECT2
       beam_path: []
-      hardware: {}
       sum_l_meters: null
       type: PROF
   WDSOTR:
     controls_information:
       PVs: {}
       control_name: CAMR:LI20:3230
-      pv_cache: {}
     metadata:
       area: SPECT2
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
-      hardware: {}
       sum_l_meters: 999.253
       type: PROF

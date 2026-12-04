@@ -1,19 +1,20 @@
 import pytest
+
 from slac_db.metadata import get_wire_metadata
 
 WIRE_AREAS = {
-    "WS01": "IN20",
-    "WS02": "IN20",
-    "WS03": "IN20",
-    "WS04": "IN20",
-    "WS11": "LI21",
-    "WS12": "LI21",
-    "WS13": "LI21",
-    "WS24": "LI24",
-    "WS27644": "LI28",
-    "WS28144": "LI28",
-    "WS28444": "LI28",
-    "WS28744": "LI28",
+    "WS01": "DL1",
+    "WS02": "DL1",
+    "WS03": "DL1",
+    "WS04": "DL1",
+    "WS11": "BC1",
+    "WS12": "BC1",
+    "WS13": "BC1",
+    "WS24": "BC2",
+    "WS27644": "L3",
+    "WS28144": "L3",
+    "WS28444": "L3",
+    "WS28744": "L3",
     "WS0H04": "HTR",
     "WSDG01": "DIAG0",
     "WSC104": "COL1",
@@ -49,9 +50,9 @@ class TestGetWireMetadata:
         assert "WS31B" in result
         assert result["WS01"]["wire_type"] == "slow"
         assert result["WS01"]["detectors"] == [
-            "PMTINJ03:DL1",
-            "PMTINJ05:DL1",
-            "PMT21350:LI21",
+            "PMTINJ03",
+            "PMTINJ05",
+            "PMT21350",
         ]
 
     def test_jitter_bpms_present(self, basic_wire_data):
@@ -72,8 +73,8 @@ class TestGetWireMetadata:
 
     def test_per_wire_override_ws04(self, basic_wire_data):
         result = get_wire_metadata(basic_wire_data)
-        assert result["WS04"]["default_detector"] == "PMTINJ05:DL1"
-        assert result["WS01"]["default_detector"] == "PMTINJ03:DL1"
+        assert result["WS04"]["default_detector"] == "PMTINJ05"
+        assert result["WS01"]["default_detector"] == "PMTINJ03"
 
     def test_area_tmitloss_inherited(self, basic_wire_data):
         result = get_wire_metadata(basic_wire_data)
@@ -81,11 +82,36 @@ class TestGetWireMetadata:
 
     def test_filter_by_basic_wire_data(self):
         subset = {
-            "WS01": {"metadata": {"area": "IN20"}},
-            "WS02": {"metadata": {"area": "IN20"}},
+            "WS01": {"metadata": {"area": "DL1"}},
+            "WS02": {"metadata": {"area": "DL1"}},
         }
         result = get_wire_metadata(subset)
         assert set(result.keys()) == {"WS01", "WS02"}
+
+    def test_ltuh_detectors_are_dict(self, basic_wire_data):
+        result = get_wire_metadata(basic_wire_data)
+        detectors = result["WS31"]["detectors"]
+        assert isinstance(detectors, dict)
+        assert "CU" in detectors
+        assert "SC" in detectors
+        assert all(":" not in d for d in detectors["CU"])
+        assert all(":" not in d for d in detectors["SC"])
+
+    def test_ltuh_default_detector_is_dict(self, basic_wire_data):
+        result = get_wire_metadata(basic_wire_data)
+        default = result["WS31"]["default_detector"]
+        assert isinstance(default, dict)
+        assert "CU" in default
+        assert "SC" in default
+
+    def test_ltus_detectors_are_dict(self, basic_wire_data):
+        result = get_wire_metadata(basic_wire_data)
+        detectors = result["WS31B"]["detectors"]
+        assert isinstance(detectors, dict)
+        assert "CU" in detectors
+        assert "SC" in detectors
+        assert all(":" not in d for d in detectors["CU"])
+        assert all(":" not in d for d in detectors["SC"])
 
     def test_total_wire_count(self, basic_wire_data):
         result = get_wire_metadata(basic_wire_data)

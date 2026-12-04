@@ -1,60 +1,585 @@
+bpms:
+  M11E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2445:TMIT
+        x: BPMS:LI20:2445:X
+        y: BPMS:LI20:2445:Y
+      control_name: BPMS:LI20:2445
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 972.773
+      type: BPM
+  M1E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2050:TMIT
+        x: BPMS:LI20:2050:X
+        y: BPMS:LI20:2050:Y
+      control_name: LI20:BPMS:2050
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 935.41
+      type: BPM
+  M3E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2147:TMIT
+        x: BPMS:LI20:2147:X
+        y: BPMS:LI20:2147:Y
+      control_name: LI20:BPMS:2147
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 943.664
+      type: BPM
+  M4E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2223:TMIT
+        x: BPMS:LI20:2223:X
+        y: BPMS:LI20:2223:Y
+      control_name: LI20:BPMS:2223
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 951.766
+      type: BPM
+  M5E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2235:TMIT
+        x: BPMS:LI20:2235:X
+        y: BPMS:LI20:2235:Y
+      control_name: LI20:BPMS:2235
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 952.924
+      type: BPM
+  M6E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2245:TMIT
+        x: BPMS:LI20:2245:X
+        y: BPMS:LI20:2245:Y
+      control_name: LI20:BPMS:2245
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 953.887
+      type: BPM
+  M7E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2261:TMIT
+        x: BPMS:LI20:2261:X
+        y: BPMS:LI20:2261:Y
+      control_name: LI20:BPMS:2261
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 955.234
+      type: BPM
+  M8E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2278:TMIT
+        x: BPMS:LI20:2278:X
+        y: BPMS:LI20:2278:Y
+      control_name: LI20:BPMS:2278
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 956.392
+      type: BPM
+  M9E:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2360:TMIT
+        x: BPMS:LI20:2360:X
+        y: BPMS:LI20:2360:Y
+      control_name: LI20:BPMS:2360
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 964.523
+      type: BPM
+  MS2EL:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2160:TMIT
+        x: BPMS:LI20:2160:X
+        y: BPMS:LI20:2160:Y
+      control_name: LI20:BPMS:2160
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 945.72
+      type: BPM
+  MS2ER:
+    controls_information:
+      PVs:
+        tmit: BPMS:LI20:2340:TMIT
+        x: BPMS:LI20:2340:X
+        y: BPMS:LI20:2340:Y
+      control_name: LI20:BPMS:2340
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      sum_l_meters: 961.68
+      type: BPM
 magnets:
+  B1LE:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:1990:BACT
+        bcon: LGPS:LI20:1990:BCON
+        bdes: LGPS:LI20:1990:BDES
+        bmax: LGPS:LI20:1990:BMAX
+      control_name: LI20:LGPS:1990
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 1.063
+      sum_l_meters: 930.069
+      type: BEND
+  B1RE:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:1990:BACT
+        bcon: LGPS:LI20:1990:BCON
+        bdes: LGPS:LI20:1990:BDES
+        bmax: LGPS:LI20:1990:BMAX
+      control_name: LI20:LGPS:1990
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 1.063
+      sum_l_meters: 978.089
+      type: BEND
+  B2LE:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:2110:BACT
+        bcon: LGPS:LI20:2110:BCON
+        bdes: LGPS:LI20:2110:BDES
+        bmax: LGPS:LI20:2110:BMAX
+      control_name: LI20:LGPS:2110
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 1.825
+      sum_l_meters: 940.864
+      type: BEND
+  B2RE:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:2110:BACT
+        bcon: LGPS:LI20:2110:BCON
+        bdes: LGPS:LI20:2110:BDES
+        bmax: LGPS:LI20:2110:BMAX
+      control_name: LI20:LGPS:2110
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 1.825
+      sum_l_meters: 967.294
+      type: BEND
+  B3LE:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:2240:BACT
+        bcon: LGPS:LI20:2240:BCON
+        bdes: LGPS:LI20:2240:BDES
+        bmax: LGPS:LI20:2240:BMAX
+      control_name: LI20:LGPS:2240
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.529
+      sum_l_meters: 953.418
+      type: BEND
+  B3RE:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:2240:BACT
+        bcon: LGPS:LI20:2240:BCON
+        bdes: LGPS:LI20:2240:BDES
+        bmax: LGPS:LI20:2240:BMAX
+      control_name: LI20:LGPS:2240
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.529
+      sum_l_meters: 954.74
+      type: BEND
   Q6E:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: LGPS:LI20:2251:BACT
+        bcon: LGPS:LI20:2251:BCON
+        bdes: LGPS:LI20:2251:BDES
+        bmax: LGPS:LI20:2251:BMAX
       control_name: LI20:LGPS:2251
     metadata:
       area: BC20
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.31
       sum_l_meters: 954.079
       type: QUAD
   SQ1:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: QUAD:LI20:2086:BACT
+        bcon: QUAD:LI20:2086:BCON
+        bdes: QUAD:LI20:2086:BDES
+        bmax: QUAD:LI20:2086:BMAX
       control_name: LI20:QUAD:2086
     metadata:
       area: BC20
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.381
       sum_l_meters: 938.351
       type: QUAD
+  WIGE1:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:2420:BACT
+        bcon: LGPS:LI20:2420:BCON
+        bdes: LGPS:LI20:2420:BDES
+        bmax: LGPS:LI20:2420:BMAX
+      control_name: LI20:LGPS:2420
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.244
+      sum_l_meters: 970.411
+      type: BEND
+  WIGE2:
+    controls_information:
+      PVs:
+        bact: BTRM:LI20:2420:BACT
+        bcon: BTRM:LI20:2420:BCON
+        bdes: BTRM:LI20:2420:BDES
+        bmax: BTRM:LI20:2420:BMAX
+      control_name: LI20:BTRM:2420
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.488
+      sum_l_meters: 970.904
+      type: BEND
+  WIGE3:
+    controls_information:
+      PVs:
+        bact: LGPS:LI20:2420:BACT
+        bcon: LGPS:LI20:2420:BCON
+        bdes: LGPS:LI20:2420:BDES
+        bmax: LGPS:LI20:2420:BMAX
+      control_name: LI20:LGPS:2420
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.244
+      sum_l_meters: 971.396
+      type: BEND
   XC1996:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: XCOR:LI20:1996:BACT
+        bcon: XCOR:LI20:1996:BCON
+        bdes: XCOR:LI20:1996:BDES
+        bmax: XCOR:LI20:1996:BMAX
       control_name: LI20:XCOR:1996
     metadata:
       area: BC20
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       l_eff: 0.0
       sum_l_meters: 933.421
       type: XCOR
+  XC1E:
+    controls_information:
+      PVs:
+        bact: XCOR:LI20:2096:BACT
+        bcon: XCOR:LI20:2096:BCON
+        bdes: XCOR:LI20:2096:BDES
+        bmax: XCOR:LI20:2096:BMAX
+      control_name: LI20:XCOR:2096
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 939.554
+      type: XCOR
+  XC2460:
+    controls_information:
+      PVs:
+        bact: XCOR:LI20:2460:BACT
+        bcon: XCOR:LI20:2460:BCON
+        bdes: XCOR:LI20:2460:BDES
+        bmax: XCOR:LI20:2460:BMAX
+      control_name: LI20:XCOR:2460
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 976.142
+      type: XCOR
+  XC2E:
+    controls_information:
+      PVs:
+        bact: XCOR:LI20:2176:BACT
+        bcon: XCOR:LI20:2176:BCON
+        bdes: XCOR:LI20:2176:BDES
+        bmax: XCOR:LI20:2176:BMAX
+      control_name: LI20:XCOR:2176
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 946.83
+      type: XCOR
+  XC3E:
+    controls_information:
+      PVs:
+        bact: XCOR:LI20:2326:BACT
+        bcon: XCOR:LI20:2326:BCON
+        bdes: XCOR:LI20:2326:BDES
+        bmax: XCOR:LI20:2326:BMAX
+      control_name: LI20:XCOR:2326
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 961.328
+      type: XCOR
+  XC4E:
+    controls_information:
+      PVs:
+        bact: XCOR:LI20:2396:BACT
+        bcon: XCOR:LI20:2396:BCON
+        bdes: XCOR:LI20:2396:BDES
+        bmax: XCOR:LI20:2396:BMAX
+      control_name: LI20:XCOR:2396
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 968.601
+      type: XCOR
+  YC1E:
+    controls_information:
+      PVs:
+        bact: YCOR:LI20:2087:BACT
+        bcon: YCOR:LI20:2087:BCON
+        bdes: YCOR:LI20:2087:BDES
+        bmax: YCOR:LI20:2087:BMAX
+      control_name: LI20:YCOR:2087
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 939.18
+      type: YCOR
+  YC2181:
+    controls_information:
+      PVs:
+        bact: YCOR:LI20:2181:BACT
+        bcon: YCOR:LI20:2181:BCON
+        bdes: YCOR:LI20:2181:BDES
+        bmax: YCOR:LI20:2181:BMAX
+      control_name: LI20:YCOR:2181
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 947.705
+      type: YCOR
+  YC2321:
+    controls_information:
+      PVs:
+        bact: YCOR:LI20:2321:BACT
+        bcon: YCOR:LI20:2321:BCON
+        bdes: YCOR:LI20:2321:BDES
+        bmax: YCOR:LI20:2321:BMAX
+      control_name: LI20:YCOR:2321
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 960.613
+      type: YCOR
+  YC2E:
+    controls_information:
+      PVs:
+        bact: YCOR:LI20:2227:BACT
+        bcon: YCOR:LI20:2227:BCON
+        bdes: YCOR:LI20:2227:BDES
+        bmax: YCOR:LI20:2227:BMAX
+      control_name: LI20:YCOR:2227
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 952.271
+      type: YCOR
+  YC3E:
+    controls_information:
+      PVs:
+        bact: YCOR:LI20:2267:BACT
+        bcon: YCOR:LI20:2267:BCON
+        bdes: YCOR:LI20:2267:BDES
+        bmax: YCOR:LI20:2267:BMAX
+      control_name: LI20:YCOR:2267
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 955.917
+      type: YCOR
+  YCWIGE:
+    controls_information:
+      PVs:
+        bact: BTRM:LI20:2420:BACT
+        bcon: BTRM:LI20:2420:BCON
+        bdes: BTRM:LI20:2420:BDES
+        bmax: BTRM:LI20:2420:BMAX
+      control_name: LI20:BTRM:2420
+    metadata:
+      area: BC20
+      beam_path:
+      - F2_ELEC
+      - F2_ELEC_PAX
+      - F2_POSI
+      l_eff: 0.0
+      sum_l_meters: 970.904
+      type: YCOR
 toroids:
   IM2040:
     controls_information:
-      PVs: {}
+      PVs:
+        tmit: TORO:LI20:2040:TMIT
       control_name: LI20:TORO:2040
     metadata:
       area: BC20
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 934.466
       type: IMON
   IM2452:
     controls_information:
-      PVs: {}
+      PVs:
+        tmit: TORO:LI20:2452:TMIT
       control_name: LI20:TORO:2452
     metadata:
       area: BC20
       beam_path:
       - F2_ELEC
+      - F2_ELEC_PAX
       - F2_POSI
       sum_l_meters: 973.689
       type: IMON

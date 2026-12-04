@@ -9,7 +9,6 @@ bpms:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -27,7 +26,6 @@ bpms:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -45,7 +43,6 @@ bpms:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -63,7 +60,6 @@ bpms:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -81,7 +77,6 @@ bpms:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -104,7 +99,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -127,7 +121,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -150,7 +143,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -173,7 +165,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -196,7 +187,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -219,7 +209,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -242,7 +231,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -265,7 +253,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -288,7 +275,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -311,7 +297,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -334,7 +319,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -357,7 +341,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -380,7 +363,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -403,7 +385,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -426,7 +407,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -449,7 +429,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -472,7 +451,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -495,7 +473,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -518,7 +495,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -541,7 +517,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -564,7 +539,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -587,7 +561,6 @@ magnets:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -600,65 +573,63 @@ screens:
   OTR11:
     controls_information:
       PVs:
+        filter_1_control: OTRS:LI21:237:FLT1_CTRL
         filter_1_status: OTRS:LI21:237:FLT1_STS
+        filter_2_control: OTRS:LI21:237:FLT2_CTRL
         filter_2_status: OTRS:LI21:237:FLT2_STS
-        image: OTRS:LI21:237:IMAGE
+        image: OTRS:LI21:237:Image:ArrayData
+        lamp_power: OTRS:LI21:237:TGT_LAMP_PWR
         n_bits: OTRS:LI21:237:N_OF_BITS
-        n_col: OTRS:LI21:237:N_OF_COL
-        n_row: OTRS:LI21:237:N_OF_ROW
+        n_col: OTRS:LI21:237:Image:ArraySize1_RBV
+        n_row: OTRS:LI21:237:Image:ArraySize0_RBV
         orient_x: OTRS:LI21:237:X_ORIENT
         orient_y: OTRS:LI21:237:Y_ORIENT
+        ref_rate: OTRS:LI21:237:ArrayRate_RBV
         ref_rate_vme: OTRS:LI21:237:FRAME_RATE
         resolution: OTRS:LI21:237:RESOLUTION
         sys_type: OTRS:LI21:237:SYS_TYPE
         target_control: OTRS:LI21:237:PNEUMATIC
         target_status: OTRS:LI21:237:TGT_STS
       control_name: OTRS:LI21:237
-      pv_cache:
-        orient_x: Negative
-        orient_y: Negative
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
       - CU_SFTH
       - CU_SXR
-      hardware: {}
       sum_l_meters: 34.834
       type: PROF
   OTR12:
     controls_information:
       PVs:
+        filter_1_control: OTRS:LI21:291:FLT1_CTRL
         filter_1_status: OTRS:LI21:291:FLT1_STS
+        filter_2_control: OTRS:LI21:291:FLT2_CTRL
         filter_2_status: OTRS:LI21:291:FLT2_STS
-        image: OTRS:LI21:291:IMAGE
+        image: OTRS:LI21:291:Image:ArrayData
+        lamp_power: OTRS:LI21:291:TGT_LAMP_PWR
         n_bits: OTRS:LI21:291:N_OF_BITS
-        n_col: OTRS:LI21:291:N_OF_COL
-        n_row: OTRS:LI21:291:N_OF_ROW
+        n_col: OTRS:LI21:291:Image:ArraySize1_RBV
+        n_row: OTRS:LI21:291:Image:ArraySize0_RBV
         orient_x: OTRS:LI21:291:X_ORIENT
         orient_y: OTRS:LI21:291:Y_ORIENT
+        ref_rate: OTRS:LI21:291:ArrayRate_RBV
         ref_rate_vme: OTRS:LI21:291:FRAME_RATE
         resolution: OTRS:LI21:291:RESOLUTION
         sys_type: OTRS:LI21:291:SYS_TYPE
         target_control: OTRS:LI21:291:PNEUMATIC
         target_status: OTRS:LI21:291:TGT_STS
       control_name: OTRS:LI21:291
-      pv_cache:
-        orient_x: Negative
-        orient_y: Negative
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
       - CU_SFTH
       - CU_SXR
-      hardware: {}
       sum_l_meters: 41.512
       type: PROF
 toroids:
@@ -670,7 +641,6 @@ toroids:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -686,7 +656,6 @@ toroids:
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -720,22 +689,24 @@ wires:
         timeout: WIRE:LI21:285:MOTR_TIMEOUTEN
         torque_enable: WIRE:LI21:285:MOTR_SWITCH_ON_CMD
         u_size: WIRE:LI21:285:UWIRESIZE
+        u_speed_calc: WIRE:LI21:285:WIREUSPEED_CALC
         u_wire_inner: WIRE:LI21:285:UWIREINNER
         u_wire_outer: WIRE:LI21:285:UWIREOUTER
         use_u_wire: WIRE:LI21:285:USEUWIRE
         use_x_wire: WIRE:LI21:285:USEXWIRE
         use_y_wire: WIRE:LI21:285:USEYWIRE
         x_size: WIRE:LI21:285:XWIRESIZE
+        x_speed_calc: WIRE:LI21:285:WIREXSPEED_CALC
         x_wire_inner: WIRE:LI21:285:XWIREINNER
         x_wire_outer: WIRE:LI21:285:XWIREOUTER
         y_size: WIRE:LI21:285:YWIRESIZE
+        y_speed_calc: WIRE:LI21:285:WIREYSPEED_CALC
         y_wire_inner: WIRE:LI21:285:YWIREINNER
         y_wire_outer: WIRE:LI21:285:YWIREOUTER
       control_name: WIRE:LI21:285
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -745,14 +716,14 @@ wires:
       - IMBC1I
       - IMBC1O
       - BPMM12
-      default_detector: PMT21350:LI21
+      default_detector: PMT2114
       detectors:
-      - PMT2111:DL1
-      - PMT21293:LI21
-      - PMT2113:LI21
-      - PMT21350:LI21
-      - PMT2114:LI21
-      - PMT2115:LI21
+      - PMT2111
+      - PMT21293
+      - PMT2113
+      - PMT21350
+      - PMT2114
+      - PMT2115
       jitter_bpms:
       - BPMM12
       - BPM21301
@@ -784,22 +755,24 @@ wires:
         timeout: WIRE:LI21:293:MOTR_TIMEOUTEN
         torque_enable: WIRE:LI21:293:MOTR_SWITCH_ON_CMD
         u_size: WIRE:LI21:293:UWIRESIZE
+        u_speed_calc: WIRE:LI21:293:WIREUSPEED_CALC
         u_wire_inner: WIRE:LI21:293:UWIREINNER
         u_wire_outer: WIRE:LI21:293:UWIREOUTER
         use_u_wire: WIRE:LI21:293:USEUWIRE
         use_x_wire: WIRE:LI21:293:USEXWIRE
         use_y_wire: WIRE:LI21:293:USEYWIRE
         x_size: WIRE:LI21:293:XWIRESIZE
+        x_speed_calc: WIRE:LI21:293:WIREXSPEED_CALC
         x_wire_inner: WIRE:LI21:293:XWIREINNER
         x_wire_outer: WIRE:LI21:293:XWIREOUTER
         y_size: WIRE:LI21:293:YWIRESIZE
+        y_speed_calc: WIRE:LI21:293:WIREYSPEED_CALC
         y_wire_inner: WIRE:LI21:293:YWIREINNER
         y_wire_outer: WIRE:LI21:293:YWIREOUTER
       control_name: WIRE:LI21:293
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -809,14 +782,14 @@ wires:
       - IMBC1I
       - IMBC1O
       - BPMM12
-      default_detector: PMT21350:LI21
+      default_detector: PMT2114
       detectors:
-      - PMT2111:DL1
-      - PMT21293:LI21
-      - PMT2113:LI21
-      - PMT21350:LI21
-      - PMT2114:LI21
-      - PMT2115:LI21
+      - PMT2111
+      - PMT21293
+      - PMT2113
+      - PMT21350
+      - PMT2114
+      - PMT2115
       jitter_bpms:
       - BPMM12
       - BPM21301
@@ -848,22 +821,24 @@ wires:
         timeout: WIRE:LI21:301:MOTR_TIMEOUTEN
         torque_enable: WIRE:LI21:301:MOTR_SWITCH_ON_CMD
         u_size: WIRE:LI21:301:UWIRESIZE
+        u_speed_calc: WIRE:LI21:301:WIREUSPEED_CALC
         u_wire_inner: WIRE:LI21:301:UWIREINNER
         u_wire_outer: WIRE:LI21:301:UWIREOUTER
         use_u_wire: WIRE:LI21:301:USEUWIRE
         use_x_wire: WIRE:LI21:301:USEXWIRE
         use_y_wire: WIRE:LI21:301:USEYWIRE
         x_size: WIRE:LI21:301:XWIRESIZE
+        x_speed_calc: WIRE:LI21:301:WIREXSPEED_CALC
         x_wire_inner: WIRE:LI21:301:XWIREINNER
         x_wire_outer: WIRE:LI21:301:XWIREOUTER
         y_size: WIRE:LI21:301:YWIRESIZE
+        y_speed_calc: WIRE:LI21:301:WIREYSPEED_CALC
         y_wire_inner: WIRE:LI21:301:YWIREINNER
         y_wire_outer: WIRE:LI21:301:YWIREOUTER
       control_name: WIRE:LI21:301
     metadata:
       area: BC1
       beam_path:
-      - CU_ALINE
       - CU_HTXI
       - CU_HXR
       - CU_HXTES
@@ -873,14 +848,14 @@ wires:
       - IMBC1I
       - IMBC1O
       - BPMM12
-      default_detector: PMT21350:LI21
+      default_detector: PMT2114
       detectors:
-      - PMT2111:DL1
-      - PMT21293:LI21
-      - PMT2113:LI21
-      - PMT21350:LI21
-      - PMT2114:LI21
-      - PMT2115:LI21
+      - PMT2111
+      - PMT21293
+      - PMT2113
+      - PMT21350
+      - PMT2114
+      - PMT2115
       jitter_bpms:
       - BPMM12
       - BPM21301

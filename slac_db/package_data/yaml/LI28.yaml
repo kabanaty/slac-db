@@ -1,7 +1,11 @@
 magnets:
   XC29096:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: XCOR:LI29:96:BACT
+        bcon: XCOR:LI29:96:BCON
+        bdes: XCOR:LI29:96:BDES
+        bmax: XCOR:LI29:96:BMAX
       control_name: LI29:XCOR:96
     metadata:
       area: LI28
@@ -11,7 +15,11 @@ magnets:
       type: XCOR
   YC29096:
     controls_information:
-      PVs: {}
+      PVs:
+        bact: YCOR:LI29:96:BACT
+        bcon: YCOR:LI29:96:BCON
+        bdes: YCOR:LI29:96:BDES
+        bmax: YCOR:LI29:96:BMAX
       control_name: LI29:YCOR:96
     metadata:
       area: LI28
@@ -30,6 +38,7 @@ pmts:
       - CU_ALINE
       - CU_HTXI
       - CU_HXR
+      - CU_SXR
       sum_l_meters: null
       type: INST
   PMT28150:
@@ -42,6 +51,7 @@ pmts:
       - CU_ALINE
       - CU_HTXI
       - CU_HXR
+      - CU_SXR
       sum_l_meters: null
       type: INST
   PMT28444:
@@ -54,6 +64,7 @@ pmts:
       - CU_ALINE
       - CU_HTXI
       - CU_HXR
+      - CU_SXR
       sum_l_meters: null
       type: INST
   PMT28744:
@@ -66,6 +77,7 @@ pmts:
       - CU_ALINE
       - CU_HTXI
       - CU_HXR
+      - CU_SXR
       sum_l_meters: null
       type: INST
   PMT28750:
@@ -78,6 +90,7 @@ pmts:
       - CU_ALINE
       - CU_HTXI
       - CU_HXR
+      - CU_SXR
       sum_l_meters: null
       type: INST
 wires:
@@ -106,58 +119,25 @@ wires:
         timeout: WIRE:LI28:144:MOTR_TIMEOUTEN
         torque_enable: WIRE:LI28:144:MOTR_SWITCH_ON_CMD
         u_size: WIRE:LI28:144:UWIRESIZE
+        u_speed_calc: WIRE:LI28:144:WIREUSPEED_CALC
         u_wire_inner: WIRE:LI28:144:UWIREINNER
         u_wire_outer: WIRE:LI28:144:UWIREOUTER
         use_u_wire: WIRE:LI28:144:USEUWIRE
         use_x_wire: WIRE:LI28:144:USEXWIRE
         use_y_wire: WIRE:LI28:144:USEYWIRE
         x_size: WIRE:LI28:144:XWIRESIZE
+        x_speed_calc: WIRE:LI28:144:WIREXSPEED_CALC
         x_wire_inner: WIRE:LI28:144:XWIREINNER
         x_wire_outer: WIRE:LI28:144:XWIREOUTER
         y_size: WIRE:LI28:144:YWIRESIZE
+        y_speed_calc: WIRE:LI28:144:WIREYSPEED_CALC
         y_wire_inner: WIRE:LI28:144:YWIREINNER
         y_wire_outer: WIRE:LI28:144:YWIREOUTER
       control_name: WIRE:LI28:144
     metadata:
       area: LI28
       beam_path: []
-      charge_toroids:
-      - BPM2
-      default_detector: PMT29150:LI29
-      detectors:
-      - PMT29150:LI29
-      - PMT756:LTUH
-      - PMT820:LTUH
-      - TMITLOSS:L3
-      jitter_bpms:
-      - BPM27201
-      - BPM27301
-      - BPM27401
-      - BPM27501
-      - BPM27601
-      - BPM27701
-      - BPM27801
-      - BPM27901
-      - BPM28201
-      - BPM28301
-      - BPM28401
-      - BPM28501
-      - BPM28601
-      - BPM28701
-      - BPM28801
-      - BPM28901
       sum_l_meters: null
-      tmitloss:
-        downstream:
-        - BPM30501
-        - BPM30601
-        - BPM30701
-        - BPM30801
-        upstream:
-        - BPM27301
-        - BPM27401
-        - BPM27501
-        - BPM27601
       type: WIRE
   WS444:
     controls_information:
@@ -184,58 +164,25 @@ wires:
         timeout: WIRE:LI28:444:MOTR_TIMEOUTEN
         torque_enable: WIRE:LI28:444:MOTR_SWITCH_ON_CMD
         u_size: WIRE:LI28:444:UWIRESIZE
+        u_speed_calc: WIRE:LI28:444:WIREUSPEED_CALC
         u_wire_inner: WIRE:LI28:444:UWIREINNER
         u_wire_outer: WIRE:LI28:444:UWIREOUTER
         use_u_wire: WIRE:LI28:444:USEUWIRE
         use_x_wire: WIRE:LI28:444:USEXWIRE
         use_y_wire: WIRE:LI28:444:USEYWIRE
         x_size: WIRE:LI28:444:XWIRESIZE
+        x_speed_calc: WIRE:LI28:444:WIREXSPEED_CALC
         x_wire_inner: WIRE:LI28:444:XWIREINNER
         x_wire_outer: WIRE:LI28:444:XWIREOUTER
         y_size: WIRE:LI28:444:YWIRESIZE
+        y_speed_calc: WIRE:LI28:444:WIREYSPEED_CALC
         y_wire_inner: WIRE:LI28:444:YWIREINNER
         y_wire_outer: WIRE:LI28:444:YWIREOUTER
       control_name: WIRE:LI28:444
     metadata:
       area: LI28
       beam_path: []
-      charge_toroids:
-      - BPM2
-      default_detector: PMT29150:LI29
-      detectors:
-      - PMT29150:LI29
-      - PMT756:LTUH
-      - PMT820:LTUH
-      - TMITLOSS:L3
-      jitter_bpms:
-      - BPM27201
-      - BPM27301
-      - BPM27401
-      - BPM27501
-      - BPM27601
-      - BPM27701
-      - BPM27801
-      - BPM27901
-      - BPM28201
-      - BPM28301
-      - BPM28401
-      - BPM28501
-      - BPM28601
-      - BPM28701
-      - BPM28801
-      - BPM28901
       sum_l_meters: null
-      tmitloss:
-        downstream:
-        - BPM30501
-        - BPM30601
-        - BPM30701
-        - BPM30801
-        upstream:
-        - BPM27301
-        - BPM27401
-        - BPM27501
-        - BPM27601
       type: WIRE
   WS544:
     controls_information:
@@ -262,56 +209,23 @@ wires:
         timeout: WIRE:LI28:744:MOTR_TIMEOUTEN
         torque_enable: WIRE:LI28:744:MOTR_SWITCH_ON_CMD
         u_size: WIRE:LI28:744:UWIRESIZE
+        u_speed_calc: WIRE:LI28:744:WIREUSPEED_CALC
         u_wire_inner: WIRE:LI28:744:UWIREINNER
         u_wire_outer: WIRE:LI28:744:UWIREOUTER
         use_u_wire: WIRE:LI28:744:USEUWIRE
         use_x_wire: WIRE:LI28:744:USEXWIRE
         use_y_wire: WIRE:LI28:744:USEYWIRE
         x_size: WIRE:LI28:744:XWIRESIZE
+        x_speed_calc: WIRE:LI28:744:WIREXSPEED_CALC
         x_wire_inner: WIRE:LI28:744:XWIREINNER
         x_wire_outer: WIRE:LI28:744:XWIREOUTER
         y_size: WIRE:LI28:744:YWIRESIZE
+        y_speed_calc: WIRE:LI28:744:WIREYSPEED_CALC
         y_wire_inner: WIRE:LI28:744:YWIREINNER
         y_wire_outer: WIRE:LI28:744:YWIREOUTER
       control_name: WIRE:LI28:744
     metadata:
       area: LI28
       beam_path: []
-      charge_toroids:
-      - BPM2
-      default_detector: PMT29150:LI29
-      detectors:
-      - PMT29150:LI29
-      - PMT756:LTUH
-      - PMT820:LTUH
-      - TMITLOSS:L3
-      jitter_bpms:
-      - BPM27201
-      - BPM27301
-      - BPM27401
-      - BPM27501
-      - BPM27601
-      - BPM27701
-      - BPM27801
-      - BPM27901
-      - BPM28201
-      - BPM28301
-      - BPM28401
-      - BPM28501
-      - BPM28601
-      - BPM28701
-      - BPM28801
-      - BPM28901
       sum_l_meters: null
-      tmitloss:
-        downstream:
-        - BPM30501
-        - BPM30601
-        - BPM30701
-        - BPM30801
-        upstream:
-        - BPM27301
-        - BPM27401
-        - BPM27501
-        - BPM27601
       type: WIRE

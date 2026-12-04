@@ -10,7 +10,7 @@ WS03:
   wire_type: fast
 WS04:
   wire_type: slow
-  default_detector: PMTINJ05:DL1
+  default_detector: PMTINJ05
 WS11:
   wire_type: fast
 WS12:
@@ -48,6 +48,8 @@ WSBP2:
 WSBP3:
   wire_type: fast
 WSBP4:
+  wire_type: fast
+WSBP5:
   wire_type: fast
 WSSP1D:
   wire_type: fast

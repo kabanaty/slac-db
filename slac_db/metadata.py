@@ -1,14 +1,13 @@
-import copy
-import re
-from typing import Any, Dict, List
-from epics import caget
 import os
-import slac_db.config
+from typing import Any
+
 import yaml
+
+import slac_db.config
 
 
 def get_magnet_metadata(
-    magnet_names: List[str] = [], method: callable = None, **kwargs
+    magnet_names: list[str] = [], method: callable = None, **kwargs
 ):
     # return a data structure of the form:
     # {
@@ -42,28 +41,10 @@ def get_screen_metadata(basic_screen_data: dict):
     #  scr-name-2 : {metadata-field-1 : value-1, metadata-field-2 : value-2},
     #  ...
     # }
-    from meme.names import list_pvs
-
-    metadata = {}
-    for mad_name, info in basic_screen_data.items():
-        metadata[mad_name] = {}
-        ctrl_name = info["controls_information"]["control_name"]
-        flags = list_pvs(ctrl_name + "%INSTALLED")
-        hardware = {}
-        for i in flags:
-            name = re.search("(?<=^" + ctrl_name + ":).*(?=INSTALLED)", i)
-            if name is None:
-                continue
-            name = name.group(0)
-            status = caget(i)
-            if status is not None:
-                hardware[name] = status
-
-        metadata[mad_name]["hardware"] = hardware
-    return metadata
+    return {}
 
 
-def get_wire_metadata(basic_wire_data: dict) -> Dict[str, Dict[str, Any]]:
+def get_wire_metadata(basic_wire_data: dict) -> dict[str, dict[str, Any]]:
     """Load wire and area metadata, merge into per-wire dict.
 
     Args:
@@ -83,17 +64,14 @@ def get_wire_metadata(basic_wire_data: dict) -> Dict[str, Dict[str, Any]]:
     for wire_name, info in basic_wire_data.items():
         area_name = info["metadata"]["area"]
         if area_name not in area_raw:
-            continue
-        entry = copy.deepcopy(area_raw[area_name])
-        wire_overrides = wire_raw.get(wire_name, {})
-        if wire_overrides:
-            entry.update(wire_overrides)
-        result[wire_name] = entry
+            area_name = ""
+        wire_overrides = area_raw.get(area_name, {}) | wire_raw.get(wire_name, {})
+        result[wire_name] = wire_overrides
 
     return result
 
 
-def get_lblm_metadata(lblm_names: List[str] = []):
+def get_lblm_metadata(lblm_names: list[str] = []):
     # return a data structure of the form:
     # {
     #  lblm-name-1 : {metadata-field-1 : value-1, metadata-field-2 : value-2},
@@ -105,7 +83,7 @@ def get_lblm_metadata(lblm_names: List[str] = []):
     return {}
 
 
-def get_bpm_metadata(bpm_names: List[str] = []):
+def get_bpm_metadata(bpm_names: list[str] = []):
     # return a data structure of the form:
     # {
     #  bpm-name-1 : {metadata-field-1 : value-1, metadata-field-2 : value-2},
@@ -117,7 +95,7 @@ def get_bpm_metadata(bpm_names: List[str] = []):
     return {}
 
 
-def get_tcav_metadata(tcav_names: List[str] = [], method: callable = None, **kwargs):
+def get_tcav_metadata(tcav_names: list[str] = [], method: callable = None, **kwargs):
     # return a data structure of the form:
     # {
     #  tcav-name-1 : {metadata-field-1 : value-1, metadata-field-2 : value-2},
@@ -156,25 +134,28 @@ def get_tcav_metadata(tcav_names: List[str] = [], method: callable = None, **kwa
         return {}
 
 
-def get_pmt_metadata(pmt_names: List[str] = []):
+def get_pmt_metadata(pmt_names: list[str] = []):
     # return a data structure of the form:
     # {
     #  pmt-name-1 : {metadata-field-1 : value-1, metadata-field-2 : value-2},
     #  pmt-name-2 : {metadata-field-1 : value-1, metadata-field-2 : value-2},
     #  ...
     # }
-    pmt_metadata = {}
+    return {}
 
-    here = slac_db.config.package_data()
-    yaml_path = os.path.join(here, "pmt_metadata.yaml")
+    # EY 08/18/2026 - Removed because of Oracle update.
+    # pmt_metadata = {}
 
-    with open(yaml_path, "r") as f:
-        pmt_metadata = yaml.safe_load(f)
+    # here = slac_db.config.package_data()
+    # yaml_path = os.path.join(here, "pmt_metadata.yaml")
 
-    return pmt_metadata
+    # with open(yaml_path, "r") as f:
+    #     pmt_metadata = yaml.safe_load(f)
+
+    # return pmt_metadata
 
 
-def get_toroid_metadata(toroid_names: List[str] = []):
+def get_toroid_metadata(toroid_names: list[str] = []):
     if toroid_names:
         raise NotImplementedError(
             "No method of getting additional metadata for toroids."

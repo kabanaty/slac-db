@@ -1,0 +1,15 @@
+magnets:
+  XC1EX:
+    controls_information:
+      PVs:
+        bact: XCOR:LI20:3276:BACT
+        bcon: XCOR:LI20:3276:BCON
+        bdes: XCOR:LI20:3276:BDES
+        bmax: XCOR:LI20:3276:BMAX
+      control_name: LI20:XCOR:3276
+    metadata:
+      area: PAX BY
+      beam_path: []
+      l_eff: 0.0
+      sum_l_meters: 1004.698
+      type: XCOR
