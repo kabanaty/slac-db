@@ -3118,10 +3118,8 @@ wires:
         SC: LBLM32A
       detectors:
         CU:
-        - PMT755
         - PMT756
         - PMT820
-        - PMT850
         - LBLM30A
         - LBLM32A
         SC:
@@ -3204,10 +3202,8 @@ wires:
         SC: LBLM32A
       detectors:
         CU:
-        - PMT755
         - PMT756
         - PMT820
-        - PMT850
         - LBLM30A
         - LBLM32A
         SC:
@@ -3290,10 +3286,8 @@ wires:
         SC: LBLM32A
       detectors:
         CU:
-        - PMT755
         - PMT756
         - PMT820
-        - PMT850
         - LBLM30A
         - LBLM32A
         SC:
@@ -3376,10 +3370,8 @@ wires:
         SC: LBLM32A
       detectors:
         CU:
-        - PMT755
         - PMT756
         - PMT820
-        - PMT850
         - LBLM30A
         - LBLM32A
         SC:
@@ -3462,10 +3454,8 @@ wires:
         SC: LBLM32A
       detectors:
         CU:
-        - PMT755
         - PMT756
         - PMT820
-        - PMT850
         - LBLM30A
         - LBLM32A
         SC:
@@ -3532,10 +3522,8 @@ wires:
         SC: LBLM32A
       detectors:
         CU:
-        - PMT755
         - PMT756
         - PMT820
-        - PMT850
         - LBLM30A
         - LBLM32A
         SC:
@@ -3617,10 +3605,8 @@ wires:
         SC: LBLM32A
       detectors:
         CU:
-        - PMT755
         - PMT756
         - PMT820
-        - PMT850
         - LBLM30A
         - LBLM32A
         SC:

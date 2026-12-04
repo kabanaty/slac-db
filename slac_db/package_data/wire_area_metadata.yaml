@@ -3,6 +3,7 @@ DL1:
   - PMTINJ03
   - PMTINJ05
   - PMT21350
+  - TMITLOSS
   default_detector: PMTINJ03
   jitter_bpms:
   - BPM9
@@ -15,14 +16,18 @@ DL1:
   - IM02
   - IM03
   - BPM2
+  tmitloss:
+    upstream:
+    - BPM9
+    downstream:
+    - BPM21201
+    - BPMS11
 BC1:
   detectors:
-  - PMT2111
-  - PMT21293
-  - PMT2113
   - PMT21350
   - PMT2114
   - PMT2115
+  - TMITLOSS
   default_detector: PMT2114
   jitter_bpms:
   - BPMM12
@@ -31,6 +36,20 @@ BC1:
   - IMBC1I
   - IMBC1O
   - BPMM12
+  tmitloss:
+    upstream:
+    - BPMM12
+    downstream:
+    - BPM29701
+    - BPM29801
+    - BPM29901
+    - BPM30201
+    - BPM30301
+    - BPM30401
+    - BPM30501
+    - BPM30601
+    - BPM30701
+    - BPM30801
 BC2:
   detectors:
   - PMT24705
@@ -56,11 +75,20 @@ L3:
   - BPM27201
   tmitloss:
     upstream:
+    - BPM26501
+    - BPM26601
+    - BPM26701
+    - BPM26801
+    - BPM26901
+    - BPM27201
     - BPM27301
     - BPM27401
     - BPM27501
     - BPM27601
     downstream:
+    - BPM30201
+    - BPM30301
+    - BPM30401
     - BPM30501
     - BPM30601
     - BPM30701
@@ -317,10 +345,8 @@ SPS:
 LTUH:
   detectors:
     CU:
-    - PMT755
     - PMT756
     - PMT820
-    - PMT850
     - LBLM30A
     - LBLM32A
     SC:

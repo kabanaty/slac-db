@@ -4226,11 +4226,20 @@ wires:
       sum_l_meters: 700.132
       tmitloss:
         downstream:
+        - BPM30201
+        - BPM30301
+        - BPM30401
         - BPM30501
         - BPM30601
         - BPM30701
         - BPM30801
         upstream:
+        - BPM26501
+        - BPM26601
+        - BPM26701
+        - BPM26801
+        - BPM26901
+        - BPM27201
         - BPM27301
         - BPM27401
         - BPM27501
@@ -4313,11 +4322,20 @@ wires:
       sum_l_meters: 740.508
       tmitloss:
         downstream:
+        - BPM30201
+        - BPM30301
+        - BPM30401
         - BPM30501
         - BPM30601
         - BPM30701
         - BPM30801
         upstream:
+        - BPM26501
+        - BPM26601
+        - BPM26701
+        - BPM26801
+        - BPM26901
+        - BPM27201
         - BPM27301
         - BPM27401
         - BPM27501
@@ -4400,11 +4418,20 @@ wires:
       sum_l_meters: 777.541
       tmitloss:
         downstream:
+        - BPM30201
+        - BPM30301
+        - BPM30401
         - BPM30501
         - BPM30601
         - BPM30701
         - BPM30801
         upstream:
+        - BPM26501
+        - BPM26601
+        - BPM26701
+        - BPM26801
+        - BPM26901
+        - BPM27201
         - BPM27301
         - BPM27401
         - BPM27501
@@ -4487,11 +4514,20 @@ wires:
       sum_l_meters: 814.077
       tmitloss:
         downstream:
+        - BPM30201
+        - BPM30301
+        - BPM30401
         - BPM30501
         - BPM30601
         - BPM30701
         - BPM30801
         upstream:
+        - BPM26501
+        - BPM26601
+        - BPM26701
+        - BPM26801
+        - BPM26901
+        - BPM27201
         - BPM27301
         - BPM27401
         - BPM27501

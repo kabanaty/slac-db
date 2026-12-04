@@ -53,6 +53,7 @@ class TestGetWireMetadata:
             "PMTINJ03",
             "PMTINJ05",
             "PMT21350",
+            "TMITLOSS",
         ]
 
     def test_jitter_bpms_present(self, basic_wire_data):
